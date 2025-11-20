@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('git clone') {
+            steps {
+               git branch: 'main', url: 'https://github.com/syedrehan9/Terraform.git'
+            }
+        }
+
+        stage('Terraform (day-2)') {
+            steps {
+                dir('day-2-terraform-config') {
+                    sh '''
+                        terraform init
+                        terraform plan
+                        terraform apply -auto-approve
+                    '''
+                }
+            }
+        }
+    }
+}

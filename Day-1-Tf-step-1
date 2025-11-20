@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('git clone') {
+            steps {
+               git branch: 'main', url: 'https://github.com/syedrehan9/Terraform.git'
+            }
+        }
+
+        stage('specific directory') {
+            steps {
+                dir('day-2-terraform-config') {
+                    sh 'terraform init'
+                }
+            }
+        }
+            stage('plan') {
+            steps {
+                dir('day-2-terraform-config') {
+                    sh 'terraform plan'
+                }
+            }
+        }
+            stage('apply') {
+            steps {
+                dir('day-2-terraform-config') {
+                    sh 'terraform apply -auto-approve'
+                }
+            }
+        }
+    }
+}
+
+// nesting stages inside another stage (NOT allowed)

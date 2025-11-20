@@ -1,0 +1,19 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('gitclone') {
+            steps {
+            git branch: 'main', url: 'https://github.com/CloudTechDevOps/Terraform_CICD.git'
+            }
+        }
+        stage('update variables'){
+            steps{
+            sh "sed -i 's/ami-.*/ami-0fa3fe0fa7920f68e\"/' main.tf"
+            sh "sed -i 's/instance_type = \".*\"/instance_type = \"t3.small\"/' main.tf"
+        }
+        }
+        
+    }
+}
+// clone git and change the variables in the cloned file
